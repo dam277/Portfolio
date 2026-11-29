@@ -8,5 +8,8 @@
         "location": "Switzerland",
         "techStack": "Built with ",
         "source": "Source Code"
+    },
+    "about": {
+        "passions": "My passions"
     }
 }

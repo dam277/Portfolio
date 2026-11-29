@@ -10,7 +10,6 @@ const aboutCollection = defineCollection({
     }),
     schema: z.object({
         title: z.string(),
-        location: z.string(),
         interests: z.array(z.string())
     })
 });
