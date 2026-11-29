@@ -1,6 +1,7 @@
 ---
 import { getLocalizedPath, useTranslations } from "@/utils/i18n";
 import LanguagePicker from "@/components/common/LanguagePicker.astro";
+import Logo from "@/components/common/Logo.astro";
 
 const currentPath = Astro.url.pathname;
 const currentLocale = Astro.currentLocale;
@@ -16,9 +17,10 @@ const navLinks = [
 
 <header class="sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/80">
     <div class="mx-auto px-6 md:px-12 lg:px-28 h-16 grid grid-cols-3 items-center">
-        <div class="flex justify-start">
-            <span class="font-semibold text-white tracking-tight text-xs sm:text-sm md:text-base transition">Portfolio - Damien Loup</span>
-        </div>
+        <a href={getLocalizedPath("", currentLocale)} class="flex items-center gap-2.5 font-semibold text-white tracking-tight hover:text-zinc-200 transition">
+            <Logo class="w-7 h-7" />
+            <span>Portfolio - Damien Loup</span>
+        </a>
 
         <nav class="flex justify-center">
             <ul class="flex space-x-2 sm:space-x-4 text-xs sm:text-sm">
