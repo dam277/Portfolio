@@ -10,6 +10,10 @@
         "source": "Source Code"
     },
     "about": {
-        "passions": "My passions"
+        "passions": "Passions & Interests",
+        "timeline": {
+            "title": "Career & Education",
+            "present": "Present"
+        }
     }
 }

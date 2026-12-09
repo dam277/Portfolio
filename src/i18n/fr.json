@@ -10,6 +10,10 @@
         "source": "Code source"
     },
     "about": {
-        "passions": "Mes passions"
+        "passions": "Passions & intérêts",
+        "timeline": {
+            "title": "Carrière & Éducation",
+            "present": "Aujourd'hui"
+        }
     }
 }

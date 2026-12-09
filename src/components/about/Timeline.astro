@@ -1,0 +1,32 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from '@/utils/i18n';
+import { getCollection, render } from 'astro:content';
+import TimelineItem from './timeline/TimelineItem.astro';
+
+// Get the current locale from Astro's built-in localization support
+const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const t = useTranslations(currentLocale);
+
+// Get the timeline entries for the current locale
+const timelineEntries = await getCollection('timeline', ({ id }) => id.startsWith(currentLocale));
+---
+
+<!-- Career & Education Timeline -->
+<section class="py-14 border-b border-zinc-850">
+    <h2 class="text-lg font-semibold text-white tracking-tight mb-8">{t("about.timeline.title")}</h2>
+    <div class="relative grid grid-cols-[0.75rem_1fr] gap-x-5 gap-y-10">
+        <div class="absolute inset-y-2 left-0 w-3 flex justify-center pointer-events-none" aria-hidden="true">
+            <div class="w-px h-full bg-zinc-800"></div>
+        </div>
+
+        {timelineEntries.map(async (entry) => {
+            // Render the content of the timeline entry
+            const { Content: TimelineContent } = await render(entry);
+            return (
+                <TimelineItem entryData={entry.data}>
+                    <TimelineContent />
+                </TimelineItem> 
+            );
+        })}
+    </div>
+</section>
