@@ -17,6 +17,9 @@
         },
         "avatar": {
             "alt": "Portrait of Damien"
+        },
+        "skills": {
+            "title": "Technical Skills"
         }
     }
 }

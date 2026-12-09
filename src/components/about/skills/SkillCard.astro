@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import { type CollectionEntry } from "astro:content";
+import LanguageCard from './LanguageCard.astro';
+
+/**
+ * Props for the SkillCard component
+ * @typedef {Object} Props
+ * @property {CollectionEntry<"skills">} skill - The skill entry data
+ */
+interface Props {
+    skillData: CollectionEntry<"skills">["data"];
+}
+
+// Get the props passed to the component
+const { badge, title, groups } = Astro.props.skillData;
+---
+
+<div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between hover:border-zinc-700/80 transition-colors">
+    <div>
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-200 font-mono text-xs font-semibold">
+                {badge}
+            </div>
+            <h3 class="font-semibold text-white text-base tracking-tight">{title}</h3>
+        </div>
+        <p class="text-xs text-zinc-400 leading-relaxed mt-3.5">
+            <slot />
+        </p>
+    </div>
+
+    <div class="pt-4 border-t border-zinc-850 mt-6 space-y-2">
+        {groups.map((group) => (
+            <LanguageCard language={group.language} tools={group.tools} />
+        ))}
+    </div>
+</div>

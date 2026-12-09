@@ -1,0 +1,19 @@
+---
+interface Props {
+    language: string;
+    tools: string[];
+}   
+
+const { language, tools } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-zinc-950/60 border border-zinc-800/70">
+    <span class="text-xs font-mono font-semibold text-zinc-200">{language}</span>
+    <div class="flex flex-wrap gap-1.5">
+        {tools.map((tool) => (
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-850 text-zinc-400 border border-zinc-800">
+                {tool}
+            </span>
+        ))}
+    </div>
+</div>

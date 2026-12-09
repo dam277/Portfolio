@@ -65,9 +65,29 @@ const roadmapCollection = defineCollection({
     })
 });
 
+// Skills
+const skillsCollection = defineCollection({
+    loader: glob({
+        pattern: '**/*.md',
+        base: './src/content/skills',
+    }),
+    schema: z.object({
+        badge: z.string(),
+        title: z.string(),
+        order: z.number(),
+        groups: z.array(
+            z.object({
+                language: z.string(),
+                tools: z.array(z.string()),
+            })
+        ),
+    })
+});
+
 export const collections = {
     about: aboutCollection,
     timeline: timelineCollection,
     projects: projectsCollection,
+    skills: skillsCollection,
     roadmap: roadmapCollection
 };

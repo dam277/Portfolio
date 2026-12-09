@@ -17,6 +17,9 @@
         },
         "avatar": {
             "alt": "Portrait de Damien"
+        },
+        "skills": {
+            "title": "Compétences techniques"
         }
     }
 }
