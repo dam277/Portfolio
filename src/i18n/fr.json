@@ -14,6 +14,9 @@
         "timeline": {
             "title": "Carrière & Éducation",
             "present": "Aujourd'hui"
+        },
+        "avatar": {
+            "alt": "Portrait de Damien"
         }
     }
 }

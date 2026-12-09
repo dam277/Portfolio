@@ -20,10 +20,13 @@ const { Content: ProfileContent } = await render(profileEntry);
 <section class="flex flex-col sm:flex-row items-start gap-8 pb-14 border-b border-zinc-850">
     <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 overflow-hidden">
         <Image src={profileImage} 
-            alt="Profile picture of the author" 
+            alt={t("about.avatar.alt")} 
             width={350} 
             height={350} 
-            class="object-cover scale-150 mt-12 ml-2" />
+            class="object-cover scale-150 mt-12 ml-2" 
+            loading="eager"
+            fetchpriority="high"
+        />
     </div>
     
     <div class="flex-1">
