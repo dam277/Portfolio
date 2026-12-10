@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import profileImage from '@assets/profileImage.png';
+import { getLocale, useTranslations } from '@/utils/i18n';
+
+// Get the current locale from Astro's built-in localization support
+const currentLocale = getLocale(Astro.currentLocale);
+const t = useTranslations(currentLocale);
+
+const profileEntry = await getEntry('about', currentLocale);
+
+if (!profileEntry)
+    throw new Error(`Profile not found for locale: ${currentLocale}`);
+
+const { title, interests } = profileEntry.data ;
+const { Content: ProfileContent } = await render(profileEntry);
+---
+
+<section class="flex flex-col sm:flex-row items-start gap-8 pb-14 border-b border-zinc-700">
+    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-zinc-900 border border-zinc-700 flex items-center justify-center shrink-0 overflow-hidden">
+        <Image src={profileImage} 
+            alt={t("about.avatar.alt")} 
+            width={350} 
+            height={350} 
+            class="object-cover scale-150 mt-12 ml-2" 
+            priority
+        />
+    </div>
+    
+    <div class="flex-1">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
+            {title}
+        </h1>
+
+        <div class="mt-4 text-zinc-400 text-sm leading-relaxed space-y-3">
+            <ProfileContent />
+        </div>
+
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <span class="text-xs font-mono text-zinc-500 shrink-0">{t("about.passions")}:</span>
+            <ul class="flex flex-wrap gap-2">
+                {interests.map((interest) => (
+                    <li class="px-2.5 py-0.5 rounded text-xs font-mono bg-zinc-900 text-zinc-300 border border-zinc-700">
+                        {interest}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</section>

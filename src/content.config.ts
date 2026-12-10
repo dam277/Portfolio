@@ -10,7 +10,6 @@ const aboutCollection = defineCollection({
     }),
     schema: z.object({
         title: z.string(),
-        location: z.string(),
         interests: z.array(z.string())
     })
 });
@@ -24,8 +23,8 @@ const timelineCollection = defineCollection({
     schema: z.object({
         title: z.string(),
         subtitle: z.string().optional(),
-        startDate: z.string(),
-        endDate: z.string().optional(),
+        startDate: z.iso.date(),
+        endDate: z.iso.date().optional(),
         type: z.enum(['career', 'education', 'certification']),
     })
 });
@@ -66,9 +65,29 @@ const roadmapCollection = defineCollection({
     })
 });
 
+// Skills
+const skillsCollection = defineCollection({
+    loader: glob({
+        pattern: '**/*.md',
+        base: './src/content/skills',
+    }),
+    schema: z.object({
+        badge: z.string(),
+        title: z.string(),
+        order: z.number(),
+        groups: z.array(
+            z.object({
+                language: z.string(),
+                tools: z.array(z.string()),
+            })
+        ),
+    })
+});
+
 export const collections = {
     about: aboutCollection,
     timeline: timelineCollection,
     projects: projectsCollection,
+    skills: skillsCollection,
     roadmap: roadmapCollection
 };

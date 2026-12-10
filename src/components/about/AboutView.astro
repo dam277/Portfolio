@@ -1,0 +1,17 @@
+---
+import { getLocale, useTranslations } from '@/utils/i18n';
+import Layout from '@layouts/Layout.astro';
+import Profile from './Profile.astro';
+import Skills from './Skills.astro';
+import Timeline from './Timeline.astro';
+
+// Get the current locale from Astro's built-in localization support
+const currentLocale = getLocale(Astro.currentLocale);
+const t = useTranslations(currentLocale);
+---
+
+<Layout title={t("about.title")} description={t("about.description")}>
+    <Profile />
+    <Timeline />
+    <Skills />
+</Layout>

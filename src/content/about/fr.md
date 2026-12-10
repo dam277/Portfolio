@@ -1,6 +1,5 @@
 ---
 title: "Développeur Full-Stack"
-location: "Vaud, Suisse"
 interests: 
   - Badminton
   - Jeux vidéo
@@ -8,4 +7,8 @@ interests:
   - Développement logiciel
 ---
 
-Passionné par le développement d’applications fullstack et diplômé ES (Bachelor professionnel) en informatique de gestion de l'ETML, je conçois des solutions logicielles robustes, modulaires et orientées métier. Doté d'une forte curiosité, j'explore régulièrement en autodidacte de nouvelles technologies et réalise des projets personnels, tout en maîtrisant les architectures modernes (Java/Spring, Angular, bases de données relationnelles) et les pratiques DevOps. Fort d'une expérience concrète en entreprise, notamment en développement applicatif et en assurance qualité, j'apporte rigueur technique et sens de la résolution de problèmes à chacun de mes projets.
+Je m'appelle Damien, je suis un développeur Fullstack capable d'intervenir sur l'ensemble de la chaîne technique. Je suis titulaire d'un CFC d'informaticien en développement d'applications ainsi que d'un diplôme d'informaticien de gestion ES (Bachelor professionnel) obtenus à l'ETML à Lausanne.
+
+Passionné par la programmation depuis 2018, je code au quotidien pour explorer de nouveaux langages, frameworks et outils. Mon parcours me donne une vision large et solide du développement moderne, du front-end au back-end en passant par les bases de données et le déploiement, alliée à une compréhension concrète des enjeux métiers et des systèmes d'information.
+
+Autonome, persévérant et rigoureux, j'aime comprendre le fonctionnement des systèmes en profondeur pour livrer un code propre, optimisé et fiable, de la conception jusqu'à la mise en production. Toujours motivé par l'envie d'apprendre, je développe régulièrement des projets personnels.

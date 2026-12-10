@@ -1,0 +1,50 @@
+---
+import { getLocale, useTranslations } from '@/utils/i18n';
+import { getCollection, render } from 'astro:content';
+import TimelineItem from './timeline/TimelineItem.astro';
+
+// Get the current locale from Astro's built-in localization support
+const currentLocale = getLocale(Astro.currentLocale);
+const t = useTranslations(currentLocale);
+
+// Get the timeline entries for the current locale and sort them by end date (descending) and then by start date (descending)
+const timelineEntries = (
+    await getCollection('timeline', ({ id }) => id.startsWith(`${currentLocale}/`))
+).sort((a, b) => {
+  const endA = a.data.endDate || '9999-12-31';
+  const endB = b.data.endDate || '9999-12-31';
+
+  const endDiff = endB.localeCompare(endA);
+  if (endDiff !== 0) return endDiff;
+
+  return b.data.startDate.localeCompare(a.data.startDate);
+});
+
+// Render the content for each timeline entry
+const renderedTimelineEntries = await Promise.all(
+    timelineEntries.map(async (entry) => {
+        const { Content: TimelineContent } = await render(entry);
+        return {
+            ...entry,
+            Content: TimelineContent,
+        };
+    })
+);
+---
+
+<!-- Career & Education Timeline -->
+<section class="py-14 border-b border-zinc-700">
+    <h2 class="text-lg font-semibold text-white tracking-tight mb-8">{t("about.timeline.title")}</h2>
+    <div class="relative grid grid-cols-[0.75rem_1fr] gap-x-5 gap-y-10">
+        <div class="absolute inset-y-2 left-0 w-3 flex justify-center pointer-events-none" aria-hidden="true">
+            <div class="w-px h-full bg-zinc-700"></div>
+        </div>
+
+        {renderedTimelineEntries.map(({ data, Content: TimelineContent }) => (
+                <TimelineItem entryData={data}>
+                    <TimelineContent />
+                </TimelineItem> 
+            )
+        )}
+    </div>
+</section>

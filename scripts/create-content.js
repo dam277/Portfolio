@@ -35,6 +35,12 @@ const COLLECTIONS = {
     template: 'roadmap.md',
     description: 'R&D learning challenge (roadmap/)',
   },
+  '4': {
+    name: 'skills',
+    aliases: ['skill', 'skills', 's'],
+    template: 'skill.md',
+    description: 'Technical skill category (skills/)',
+  },
 };
 
 /**
@@ -80,7 +86,8 @@ async function main() {
   if (args.length >= 2) {
     selected = resolveCollection(args[0]);
     if (!selected) {
-      console.error(`Error: Unknown collection "${args[0]}". Valid options: projects, timeline, roadmap`);
+      const validOptions = Object.values(COLLECTIONS).map((item) => item.name).join(', ');
+      console.error(`Error: Unknown collection "${args[0]}". Valid options: ${validOptions}`);
       process.exit(1);
     }
     slug = normalizeSlug(args[1]);
@@ -101,7 +108,9 @@ async function main() {
       console.log(`  [${key}] ${item.name.padEnd(10)} - ${item.description}`);
     }
 
-    const choice = (await rl.question('\nEnter choice (1, 2, or 3): ')).trim();
+    const keys = Object.keys(COLLECTIONS);
+    const choiceHint = keys.length > 1 ? `${keys.slice(0, -1).join(', ')}, or ${keys.at(-1)}` : keys[0];
+    const choice = (await rl.question(`\nEnter choice (${choiceHint}): `)).trim();
     selected = resolveCollection(choice);
 
     if (!selected) {

@@ -3,8 +3,16 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Header from '@/components/common/Header.astro';
 import Footer from '@/components/common/Footer.astro';
+import { getLocale } from '@/utils/i18n';
 
-const currentLocale = Astro.currentLocale ?? 'en';
+const currentLocale = getLocale(Astro.currentLocale);
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "Damien Loup", description } = Astro.props as Props;
 ---
 
 <!doctype html>
@@ -15,12 +23,13 @@ const currentLocale = Astro.currentLocale ?? 'en';
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Portfolio - Damien Loup</title>
+		<title>Portfolio - {title}</title>
+		{ description && <meta name="description" content={description} /> }
 		<ClientRouter />
 	</head>
-	<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-zinc-800 selection:text-white">
+	<body class="bg-zinc-950 bg-[radial-gradient(ellipse_80%_600px_at_50%_0%,rgba(217,70,239,0.25)_0%,rgba(217,70,239,0.06)_50%,transparent_80%)] bg-no-repeat text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-fuchsia-950 selection:text-fuchsia-200">
 		<Header />
-		<main class="flex-1">
+		<main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
 			<slot />
 		</main>
 		<Footer />

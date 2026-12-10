@@ -8,5 +8,20 @@
         "location": "Suisse",
         "techStack": "Construit avec ",
         "source": "Code source"
+    },
+    "about": {
+        "passions": "Passions & intérêts",
+        "timeline": {
+            "title": "Carrière & Éducation",
+            "present": "Aujourd'hui"
+        },
+        "avatar": {
+            "alt": "Portrait de Damien"
+        },
+        "skills": {
+            "title": "Compétences techniques"
+        },
+        "title": "À propos de moi",
+        "description": "En savoir plus sur mon parcours, mes compétences et mon expérience."
     }
 }
