@@ -1,7 +1,7 @@
 ---
-import { getSwitchLocaleUrl, LOCALES, type Locale } from "@/utils/i18n";
+import { getLocale, getSwitchLocaleUrl, LOCALES, type Locale } from "@/utils/i18n";
 
-const currentLocale = Astro.currentLocale ?? "en";
+const currentLocale = getLocale(Astro.currentLocale);
 ---
 
 <select

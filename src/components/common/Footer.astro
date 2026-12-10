@@ -1,9 +1,9 @@
 ---
-import { useTranslations } from "@/utils/i18n";
+import { getLocale, useTranslations } from "@/utils/i18n";
 
 const currentYear = new Date().getFullYear();
 
-const currentLocale = Astro.currentLocale;
+const currentLocale = getLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 ---
 

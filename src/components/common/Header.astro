@@ -1,10 +1,10 @@
 ---
-import { getLocalizedPath, useTranslations } from "@/utils/i18n";
+import { getLocale, getLocalizedPath, useTranslations } from "@/utils/i18n";
 import LanguagePicker from "@/components/common/LanguagePicker.astro";
 import Logo from "@/components/common/Logo.astro";
 
 const currentPath = Astro.url.pathname;
-const currentLocale = Astro.currentLocale;
+const currentLocale = getLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
 // Navigation links
