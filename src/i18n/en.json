@@ -20,6 +20,8 @@
         },
         "skills": {
             "title": "Technical Skills"
-        }
+        },
+        "title": "About Me",
+        "description": "Learn more about my background, skills, and experience."
     }
 }

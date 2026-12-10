@@ -20,6 +20,8 @@
         },
         "skills": {
             "title": "Compétences techniques"
-        }
+        },
+        "title": "À propos de moi",
+        "description": "En savoir plus sur mon parcours, mes compétences et mon expérience."
     }
 }
