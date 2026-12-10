@@ -18,7 +18,7 @@ const { badge, title, groups } = Astro.props.skillData;
 <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col justify-between hover:border-zinc-700/80 transition-colors">
     <div>
         <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-200 font-mono text-xs font-semibold">
+            <div class="w-8 h-8 shrink-0 rounded-lg bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-200 font-mono text-xs font-semibold">
                 {badge}
             </div>
             <h3 class="font-semibold text-white text-base tracking-tight">{title}</h3>

@@ -28,7 +28,7 @@ const renderedSkillsEntries = await Promise.all(
 <section class="pt-14">
     <h2 class="text-lg font-semibold text-white tracking-tight mb-8">{t("about.skills.title")}</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {renderedSkillsEntries.map(({ data, Content: SkillContent }) => {
             return (
                 <SkillCard skillData={data}>

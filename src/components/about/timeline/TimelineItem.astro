@@ -29,19 +29,20 @@ const dotStyles: Record<TimelineType, string> = {
 
 <!-- Timeline Item -->
 <span
+    aria-hidden="true"
     class:list={[
         'relative z-10 mt-1.5 w-3 h-3 rounded-full',
         dotStyles[type],
     ]}
 ></span>
 
-<div>
+<div class="min-w-0">
     <span class="text-xs font-mono text-zinc-500">
         {startDate} &mdash; {endDate ?? t("about.timeline.present")}
     </span>
     <h3 class="text-base font-semibold text-white mt-0.5">{title}</h3>
     {subtitle && <p class="text-xs font-mono text-zinc-400">{subtitle}</p>}
-    <div class="mt-2 text-sm text-zinc-400 leading-relaxed max-w-2xl">
+    <div class="mt-2 text-sm text-zinc-400 leading-relaxed max-w-2xl [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1">
         <slot />
     </div>
 </div>

@@ -17,9 +17,9 @@ const navLinks = [
 
 <header class="sticky top-0 z-50 bg-zinc-950/60 backdrop-blur-lg border-b border-zinc-800/60">
     <div class="mx-auto px-6 md:px-12 lg:px-28 h-16 grid grid-cols-3 items-center">
-        <a href={getLocalizedPath("", currentLocale)} class="flex items-center gap-2.5 font-semibold text-white tracking-tight hover:text-zinc-200 transition">
-            <Logo class="w-7 h-7" />
-            <span>Portfolio - Damien Loup</span>
+        <a href={getLocalizedPath("", currentLocale)} aria-label="Portfolio - Damien Loup" class="flex items-center gap-2.5 font-semibold text-white tracking-tight hover:text-zinc-200 transition">
+            <Logo class="w-7 h-7 shrink-0" />
+            <span class="hidden md:inline">Portfolio - Damien Loup</span>
         </a>
 
         <nav class="flex justify-center">

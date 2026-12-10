@@ -37,8 +37,8 @@ const { Content: ProfileContent } = await render(profileEntry);
             <ProfileContent />
         </div>
 
-        <div class="mt-5 flex items-center gap-3">
-            <span class="text-xs font-mono text-zinc-500">{t("about.passions")}:</span>
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <span class="text-xs font-mono text-zinc-500 shrink-0">{t("about.passions")}:</span>
             <ul class="flex flex-wrap gap-2">
                 {interests.map((interest) => (
                     <li class="px-2.5 py-0.5 rounded text-xs font-mono bg-zinc-900 text-zinc-300 border border-zinc-700">
