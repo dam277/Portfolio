@@ -1,31 +1,30 @@
 ---
-import Image from 'astro/components/Image.astro';
+import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import profileImage from '@assets/profileImage.png';
-import { DEFAULT_LOCALE, useTranslations } from '@/utils/i18n';
+import { getLocale, useTranslations } from '@/utils/i18n';
 
 // Get the current locale from Astro's built-in localization support
-const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const currentLocale = getLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
 const profileEntry = await getEntry('about', currentLocale);
 
 if (!profileEntry)
-    return null;
+    throw new Error(`Profile not found for locale: ${currentLocale}`);
 
 const { title, interests } = profileEntry.data ;
 const { Content: ProfileContent } = await render(profileEntry);
 ---
 
-<section class="flex flex-col sm:flex-row items-start gap-8 pb-14 border-b border-zinc-850">
-    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 overflow-hidden">
+<section class="flex flex-col sm:flex-row items-start gap-8 pb-14 border-b border-zinc-700">
+    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-zinc-900 border border-zinc-700 flex items-center justify-center shrink-0 overflow-hidden">
         <Image src={profileImage} 
             alt={t("about.avatar.alt")} 
             width={350} 
             height={350} 
             class="object-cover scale-150 mt-12 ml-2" 
-            loading="eager"
-            fetchpriority="high"
+            priority
         />
     </div>
     
@@ -42,7 +41,7 @@ const { Content: ProfileContent } = await render(profileEntry);
             <span class="text-xs font-mono text-zinc-500">{t("about.passions")}:</span>
             <ul class="flex flex-wrap gap-2">
                 {interests.map((interest) => (
-                    <li class="px-2.5 py-0.5 rounded text-xs font-mono bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    <li class="px-2.5 py-0.5 rounded text-xs font-mono bg-zinc-900 text-zinc-300 border border-zinc-700">
                         {interest}
                     </li>
                 ))}

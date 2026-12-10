@@ -1,15 +1,27 @@
 ---
-import { DEFAULT_LOCALE, useTranslations } from '@/utils/i18n';
-import { getCollection } from 'astro:content';
+import { getLocale, useTranslations } from '@/utils/i18n';
+import { getCollection, render } from 'astro:content';
 import SkillCard from './skills/SkillCard.astro';
-import { render } from 'astro:content';
 
 // Get the current locale from Astro's built-in localization support
-const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const currentLocale = getLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
 // Get the skills entries for the current locale
-const skillsEntries = await getCollection('skills', ({ id }) => id.startsWith(currentLocale));
+const skillsEntries = (
+    await getCollection('skills', ({ id }) => id.startsWith(`${currentLocale}/`))
+).sort((a, b) => a.data.order - b.data.order);
+
+// Render the content for each skills entry
+const renderedSkillsEntries = await Promise.all(
+    skillsEntries.map(async (entry) => {
+        const { Content: SkillContent } = await render(entry);
+        return {
+            ...entry,
+            Content: SkillContent,
+        };
+    })
+);
 ---
 
 <!-- Skills Matrix Section -->
@@ -17,10 +29,9 @@ const skillsEntries = await getCollection('skills', ({ id }) => id.startsWith(cu
     <h2 class="text-lg font-semibold text-white tracking-tight mb-8">{t("about.skills.title")}</h2>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {skillsEntries.map(async (entry) => {
-            const { Content: SkillContent } = await render(entry);
+        {renderedSkillsEntries.map(({ data, Content: SkillContent }) => {
             return (
-                <SkillCard skillData={entry.data}>
+                <SkillCard skillData={data}>
                     <SkillContent />
                 </SkillCard>
             );

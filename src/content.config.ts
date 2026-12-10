@@ -23,8 +23,8 @@ const timelineCollection = defineCollection({
     schema: z.object({
         title: z.string(),
         subtitle: z.string().optional(),
-        startDate: z.string(),
-        endDate: z.string().optional(),
+        startDate: z.iso.date(),
+        endDate: z.iso.date().optional(),
         type: z.enum(['career', 'education', 'certification']),
     })
 });
