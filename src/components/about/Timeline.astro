@@ -1,16 +1,14 @@
 ---
 import { getLocale, useTranslations } from '@/utils/i18n';
-import { getCollection, render } from 'astro:content';
 import TimelineItem from './timeline/TimelineItem.astro';
+import { getRenderedEntries } from '@/utils/collections';
 
 // Get the current locale from Astro's built-in localization support
 const currentLocale = getLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
-// Get the timeline entries for the current locale and sort them by end date (descending) and then by start date (descending)
-const timelineEntries = (
-    await getCollection('timeline', ({ id }) => id.startsWith(`${currentLocale}/`))
-).sort((a, b) => {
+// get the timeline entries for the current locale and sort them by end date (descending) and then by start date (descending)
+const renderedTimelineEntries = await getRenderedEntries('timeline', currentLocale, (a, b) => {
   const endA = a.data.endDate || '9999-12-31';
   const endB = b.data.endDate || '9999-12-31';
 
@@ -20,16 +18,6 @@ const timelineEntries = (
   return b.data.startDate.localeCompare(a.data.startDate);
 });
 
-// Render the content for each timeline entry
-const renderedTimelineEntries = await Promise.all(
-    timelineEntries.map(async (entry) => {
-        const { Content: TimelineContent } = await render(entry);
-        return {
-            ...entry,
-            Content: TimelineContent,
-        };
-    })
-);
 ---
 
 <!-- Career & Education Timeline -->
