@@ -1,5 +1,3 @@
-import type SvgVar from "./svg-vars";
-
 /**
  * Renders an SVG template by replacing variables with their corresponding values.
  * @param svgTemplate The SVG template string containing variables to be replaced.
