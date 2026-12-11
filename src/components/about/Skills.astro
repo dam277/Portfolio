@@ -2,13 +2,14 @@
 import { getLocale, useTranslations } from '@/utils/i18n';
 import SkillCard from './skills/SkillCard.astro';
 import { getRenderedEntries } from '@/utils/collections';
+import { sortByOrder } from '@/utils/sorters';
 
 // Get the current locale from Astro's built-in localization support
 const currentLocale = getLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
 // Get the skills entries for the current locale and sort them by order
-const renderedSkillsEntries = await getRenderedEntries('skills', currentLocale, (a, b) => a.data.order - b.data.order);
+const renderedSkillsEntries = await getRenderedEntries('skills', currentLocale, sortByOrder);
 ---
 
 <!-- Skills Matrix Section -->
