@@ -1,0 +1,9 @@
+<svg width="{{WIDTH}}" height="{{HEIGHT}}" viewBox="0 0 {{WIDTH}} {{HEIGHT}}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  </style>
+  
+  <rect x="1" y="1" width="{{INNER_WIDTH}}" height="{{INNER_HEIGHT}}" rx="12" fill="{{BG_COLOR}}" stroke="{{BORDER_COLOR}}" stroke-width="1.5" />
+  
+  {{CONTENT}}
+</svg>

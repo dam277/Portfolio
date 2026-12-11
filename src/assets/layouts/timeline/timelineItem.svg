@@ -1,0 +1,19 @@
+<g transform="translate(0, {{OFFSET_Y}})">
+  <rect x="28" y="22" width="130" height="28" rx="14" fill="{{PILL_BG}}" stroke="{{PILL_BORDER}}" />
+  <text x="93" y="40.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="{{PILL_TEXT_COLOR}}">
+    {{PERIOD}}
+  </text>
+
+  <text x="178" y="{{TITLE_Y}}" font-size="14.5" font-weight="700" fill="#F0F6FC">
+    {{TITLE}}
+  </text>
+  <text x="178" y="50" font-size="13" fill="#8B949E">
+    {{SUBTITLE}}
+  </text>
+
+  <text x="692" y="40" text-anchor="end" font-size="11" font-weight="700" fill="#8B949E" letter-spacing="0.8">
+    {{TYPE}}
+  </text>
+
+  <line x1="28" y1="72" x2="692" y2="72" stroke="{{DIVIDER_COLOR}}" />
+</g>
