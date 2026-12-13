@@ -1,34 +1,27 @@
 ---
 title: "{{title}}"
-description: "<short_description_for_card_and_seo>"
-pubDate: {{date}}
-categories:
-  - <category> # 'web', 'mobile', 'desktop', 'game', or 'other'
-tags:
-  - <tag_1>
-  - <tag_2>
-status: <status> # 'completed' or 'in-progress'
-featured: false
-# coverImage: "../../../assets/projects/<image_name>.png"
-# githubUrl: "<github_repository_url>"
-# liveUrl: "<live_demo_url>"
-# stack:
-#   - "<technology_1>"
-#   - "<technology_2>"
+summary: "A fast, modular web application built to streamline daily workflows."
+status: in-progress # 'in-progress' or 'completed'
+stack:
+  - typescript # Must match an id in src/data/technologies.yaml
+  - astro
+# featured: false # default: false
+# repoUrl: "https://github.com/example/demo-project"
+# liveUrl: "https://demo-project.example.com"
 ---
 
 ## Context & Objectives
 
-<context_and_objectives>
+Describe the initial problem, target audience, and main goals of this project.
 
 ## Architecture & Technical Decisions
 
-<architecture_and_technical_decisions>
+Outline the system architecture, key libraries chosen, and the trade-offs behind them.
 
 ## Key Challenges & Solutions
 
-<challenges_and_solutions>
+Highlight the main technical obstacles encountered during development and how they were resolved.
 
 ## Highlights & Learnings
 
-<highlights_and_learnings>
+Summarize the final outcome, measurable improvements, and key takeaways from building this project.

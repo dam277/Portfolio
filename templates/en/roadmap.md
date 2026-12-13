@@ -1,12 +1,16 @@
 ---
 title: "{{title}}"
-focusNumber: <focus_number>
-description: "<learning_goal_and_technical_description>"
+summary: "An experimental side project exploring new patterns and system-level tooling."
+status: roadmap
 stack:
-  - "<technology_1>"
-  - "<technology_2>"
+  - rust # Must match an id in src/data/technologies.yaml
+  - docker
+# stage: planned # 'idea', 'designing', or 'planned' (default: 'planned')
+# priority: medium # 'low', 'medium', or 'high' (default: 'medium')
+# To promote this idea to an active project, change `status` to 'in-progress' or 'completed',
+# remove `stage`/`priority`, and optionally add `featured`, `repoUrl`, and `liveUrl`.
 ---
 
 ## Context & Objectives
 
-<context_and_objectives>
+Outline why this project idea is worth exploring, what you aim to learn, and the initial scope.

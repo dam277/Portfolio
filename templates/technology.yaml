@@ -1,0 +1,15 @@
+- id: {{id}}
+  name: "{{name}}"
+  category: language # 'language', 'framework', or 'tool'
+  subLabel: "Typed JavaScript" # Max 26 chars
+  # status: core # 'core' or 'learning' (default: 'core')
+  # showInSkills: true # default: true
+  # icon: "typescript" # Simple-icons slug override (defaults to id)
+  # brandColor: "#3178C6" # Hex color override
+  # parent: javascript # Reference to a parent technology id
+  # theme:
+  #   tones:
+  #     - "#3178C6"
+  #   svgFill: "#0F172A"
+  #   svgStroke: "#1E3A5F"
+  # learningGoal: "Memory safety, ownership, and high-performance CLI tooling." # Max 64 chars, required when status is 'learning'

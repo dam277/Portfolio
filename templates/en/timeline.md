@@ -1,11 +1,11 @@
 ---
 title: "{{title}}"
-subtitle: "<role_or_degree_title>"
 startDate: "{{date}}"
-# endDate: "<end_year_or_date>" # Leave commented if current position or ongoing education
-type: <type> # 'career', 'education', or 'certification'
+type: career # 'career', 'education', or 'certification'
+# subtitle: "Acme Tech Studio — Lausanne, Switzerland"
+# endDate: "2026-06-30" # Leave commented if ongoing ("Present")
 ---
 
-- <key_responsibility_or_learning_1>
-- <key_responsibility_or_learning_2>
-- <key_responsibility_or_learning_3>
+- Designed and maintained core web features across the full stack.
+- Collaborated with cross-functional teams to improve reliability and performance.
+- Automated build, testing, and deployment workflows in CI/CD.

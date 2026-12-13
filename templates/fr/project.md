@@ -1,34 +1,27 @@
 ---
 title: "{{title}}"
-description: "<description_courte_pour_carte_et_seo>"
-pubDate: {{date}}
-categories:
-  - <categorie> # 'web', 'mobile', 'desktop', 'game', ou 'other'
-tags:
-  - <tag_1>
-  - <tag_2>
-status: <statut> # 'completed' ou 'in-progress'
-featured: false
-# coverImage: "../../../assets/projects/<nom_image>.png"
-# githubUrl: "<url_depot_github>"
-# liveUrl: "<url_demo_en_ligne>"
-# stack:
-#   - "<technologie_1>"
-#   - "<technologie_2>"
+summary: "Une application web rapide et modulaire conçue pour simplifier les flux de travail quotidiens."
+status: in-progress # 'in-progress' ou 'completed'
+stack:
+  - typescript # Doit correspondre à un id dans src/data/technologies.yaml
+  - astro
+# featured: false # défaut : false
+# repoUrl: "https://github.com/exemple/projet-demo"
+# liveUrl: "https://projet-demo.exemple.com"
 ---
 
 ## Contexte & Objectifs
 
-<contexte_et_objectifs>
+Décrivez le besoin initial, le public cible et les objectifs principaux de ce projet.
 
 ## Architecture & Choix Techniques
 
-<architecture_et_choix_techniques>
+Présentez l'architecture globale, les technologies retenues et les compromis techniques effectués.
 
 ## Défis Clés & Solutions
 
-<defis_et_solutions>
+Détaillez les principaux obstacles techniques rencontrés et la manière dont ils ont été résolus.
 
 ## Points Clés & Apprentissages
 
-<points_cles_et_apprentissages>
+Résumez les résultats obtenus, les améliorations apportées et les enseignements tirés du projet.

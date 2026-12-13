@@ -1,12 +1,16 @@
 ---
 title: "{{title}}"
-focusNumber: <numero_defi>
-description: "<objectif_apprentissage_et_description_technique>"
+summary: "Un projet expérimental destiné à explorer de nouveaux concepts et outils techniques."
+status: roadmap
 stack:
-  - "<technologie_1>"
-  - "<technologie_2>"
+  - rust # Doit correspondre à un id dans src/data/technologies.yaml
+  - docker
+# stage: planned # 'idea', 'designing', ou 'planned' (défaut : 'planned')
+# priority: medium # 'low', 'medium', ou 'high' (défaut : 'medium')
+# Pour promouvoir cette idée en projet actif, changer `status` en 'in-progress' ou 'completed',
+# retirer `stage`/`priority`, et ajouter si besoin `featured`, `repoUrl` et `liveUrl`.
 ---
 
 ## Contexte & Objectifs
 
-<contexte_et_objectifs>
+Expliquez l'intérêt de cette idée, les objectifs d'apprentissage visés et le périmètre envisagé.
