@@ -71,7 +71,7 @@ const themeSchema = z.object({
 /**
 * @public
 * @collection technologies
-* @loader file ('./src/data/technologies.yaml')
+* @loader file ('./src/content/technologies.yaml')
 *
 * Atomic registry of every technology (languages, frameworks, transverse tools like Docker, and learning items).
 * Single source of truth powering Technical Skills, the static `/readme-skills.svg` endpoint, and project stacks.
@@ -79,7 +79,7 @@ const themeSchema = z.object({
 * @remarks Astro's `file()` loader extracts each YAML entry's `id` into `entry.id`, so `id` is omitted from `z.object()`.
 */
 export const technologies = defineCollection({
-    loader: file('./src/data/technologies.yaml'),
+    loader: file('./src/content/technologies.yaml'),
     schema: z
     .object({
         /** @required */

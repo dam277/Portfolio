@@ -3,7 +3,7 @@ title: "{{title}}"
 summary: "An experimental side project exploring new patterns and system-level tooling."
 status: roadmap
 stack:
-  - rust # Must match an id in src/data/technologies.yaml
+  - rust # Must match an id in src/content/technologies.yaml
   - docker
 # stage: planned # 'idea', 'designing', or 'planned' (default: 'planned')
 # priority: medium # 'low', 'medium', or 'high' (default: 'medium')

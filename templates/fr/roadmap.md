@@ -3,7 +3,7 @@ title: "{{title}}"
 summary: "Un projet expérimental destiné à explorer de nouveaux concepts et outils techniques."
 status: roadmap
 stack:
-  - rust # Doit correspondre à un id dans src/data/technologies.yaml
+  - rust # Doit correspondre à un id dans src/content/technologies.yaml
   - docker
 # stage: planned # 'idea', 'designing', ou 'planned' (défaut : 'planned')
 # priority: medium # 'low', 'medium', ou 'high' (défaut : 'medium')

@@ -3,7 +3,7 @@ title: "{{title}}"
 summary: "Une application web rapide et modulaire conçue pour simplifier les flux de travail quotidiens."
 status: in-progress # 'in-progress' ou 'completed'
 stack:
-  - typescript # Doit correspondre à un id dans src/data/technologies.yaml
+  - typescript # Doit correspondre à un id dans src/content/technologies.yaml
   - astro
 # featured: false # défaut : false
 # repoUrl: "https://github.com/exemple/projet-demo"

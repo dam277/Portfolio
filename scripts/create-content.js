@@ -3,7 +3,7 @@
  * @description Interactive & automated scaffolding CLI to generate content entries
  * matching `src/content.config.ts`:
  * - Symmetric localized Markdown files (`en/` & `fr/`) for `projects` (active or roadmap) and `timeline`
- * - Single-file YAML entries in `src/data/technologies.yaml` for `technologies`
+ * - Single-file YAML entries in `src/content/technologies.yaml` for `technologies`
  */
 
 import fs from 'node:fs';
@@ -50,10 +50,10 @@ const COLLECTIONS = {
     key: 'technologies',
     name: 'technologies',
     kind: 'yaml',
-    targetFile: path.join('src', 'data', 'technologies.yaml'),
+    targetFile: path.join('src', 'content', 'technologies.yaml'),
     aliases: ['tech', 'technology', 'technologies', 'techs'],
     template: 'technology.yaml',
-    description: 'Technology registry entry (src/data/technologies.yaml)',
+    description: 'Technology registry entry (src/content/technologies.yaml)',
   },
 };
 
@@ -139,7 +139,7 @@ function scaffoldMarkdown(selected, slug, title, today) {
 }
 
 /**
- * Appends a new YAML entry to a single-file Astro `file()` collection (e.g. `src/data/technologies.yaml`).
+ * Appends a new YAML entry to a single-file Astro `file()` collection (e.g. `src/content/technologies.yaml`).
  * @param {object} selected - Collection configuration entry
  * @param {string} id - Normalized entry ID
  * @param {string} name - Human-readable display name
