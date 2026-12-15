@@ -1,15 +1,108 @@
-- id: example
+- id: javascript
   name: "example"
   category: language # 'language', 'framework', or 'tool'
-  subLabel: "Typed JavaScript" # Max 26 chars
   # status: core # 'core' or 'learning' (default: 'core')
   # showInSkills: true # default: true
+  # subLabel: "Web & Node" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning'
+  # icon: "javascript" # Simple-icons slug override (defaults to id)
+  # brandColor: "#F7DF1E" # Hex color override
+  # parent: javascript # Reference to a parent technology id
+  theme:
+    tones:
+      - "#F7DF1E"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: typescript
+  name: "example2"
+  category: language # 'language', 'framework', or 'tool'
+  # status: core # 'core' or 'learning' (default: 'core')
+  # showInSkills: true # default: true
+  # subLabel: "Typed JavaScript" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning'
   # icon: "typescript" # Simple-icons slug override (defaults to id)
   # brandColor: "#3178C6" # Hex color override
+  parent: javascript # Reference to a parent technology id
+  theme:
+    tones:
+      - "#3178C6"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: example3
+  name: "example3"
+  category: language # 'language', 'framework', or 'tool'
+  # status: core # 'core' or 'learning' (default: 'core')
+  # showInSkills: true # default: true
+  subLabel:
+    en: "Web Markup"
+    fr: "Balisage Web"
+  # icon: "html5" # Simple-icons slug override (defaults to id)
+  # brandColor: "#E34F26" # Hex color override
   # parent: javascript # Reference to a parent technology id
   # theme:
   #   tones:
-  #     - "#3178C6"
-  #   svgFill: "#0F172A"
-  #   svgStroke: "#1E3A5F"
-  # learningGoal: "Memory safety, ownership, and high-performance CLI tooling." # Max 64 chars, required when status is 'learning'
+  #     - "#E34F26"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: example4
+  name: "example4"
+  category: tool # 'language', 'framework', or 'tool'
+  # status: core # 'core' or 'learning' (default: 'core')
+  # showInSkills: true # default: true
+  # subLabel: "Containers" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning'
+  # icon: "docker" # Simple-icons slug override (defaults to id)
+  # brandColor: "#2496ED" # Hex color override
+  # parent: javascript # Reference to a parent technology id
+  # theme:
+  #   tones:
+  #     - "#2496ED"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: example5
+  name: "example5"
+  category: language # 'language', 'framework', or 'tool'
+  status: learning # 'core' or 'learning' (default: 'core')
+  # showInSkills: true # default: true
+  subLabel:
+    en: "Memory safety, ownership, and high-performance CLI tooling."
+    fr: "Sûreté mémoire et outils CLI haute performance."
+  # icon: "rust" # Simple-icons slug override (defaults to id)
+  # brandColor: "#DEA584" # Hex color override
+  # parent: javascript # Reference to a parent technology id
+  # theme:
+  #   tones:
+  #     - "#DEA584"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: example6
+  name: "example6"
+  category: framework # 'language', 'framework', or 'tool'
+  # status: core # 'core' or 'learning' (default: 'core')
+  # showInSkills: true # default: true
+  # subLabel: "UI Library" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning'
+  # icon: "react" # Simple-icons slug override (defaults to id)
+  # brandColor: "#61DAFB" # Hex color override
+  # parent: javascript # Reference to a parent technology id
+  # theme:
+  #   tones:
+  #     - "#61DAFB"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: example7
+  name: "example7"
+  category: framework # 'language', 'framework', or 'tool'
+  # status: core # 'core' or 'learning' (default: 'core')
+  # showInSkills: true # default: true
+  # subLabel: "UI Framework" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning'
+  # icon: "vuedotjs" # Simple-icons slug override (defaults to id)
+  # brandColor: "#4FC08D" # Hex color override
+  parent: example6 # Reference to a parent technology id
+  # theme:
+  #   tones:
+  #     - "#4FC08D"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)

@@ -139,12 +139,18 @@ function scaffoldMarkdown(selected, slug, title, today) {
 }
 
 /**
+ * Valid categories accepted by the `technologies` collection schema (`src/content.config.ts`).
+ */
+const TECH_CATEGORIES = ['language', 'framework', 'tool'];
+
+/**
  * Appends a new YAML entry to a single-file Astro `file()` collection (e.g. `src/content/technologies.yaml`).
  * @param {object} selected - Collection configuration entry
  * @param {string} id - Normalized entry ID
  * @param {string} name - Human-readable display name
+ * @param {string} [category='language'] - Technology category ('language', 'framework', or 'tool')
  */
-function scaffoldYamlEntry(selected, id, name) {
+function scaffoldYamlEntry(selected, id, name, category = 'language') {
   const templatePath = path.resolve(process.cwd(), 'templates', selected.template);
   const targetFilePath = path.resolve(process.cwd(), selected.targetFile);
   const displayPath = selected.targetFile.replaceAll('\\', '/');
@@ -158,7 +164,8 @@ function scaffoldYamlEntry(selected, id, name) {
   const renderedEntry = templateContent
     .replaceAll('{{id}}', id)
     .replaceAll('{{name}}', name)
-    .replaceAll('{{title}}', name);
+    .replaceAll('{{title}}', name)
+    .replaceAll('{{category}}', category);
 
   fs.mkdirSync(path.dirname(targetFilePath), { recursive: true });
 
@@ -198,6 +205,7 @@ async function main() {
   let selected = null;
   let slug = '';
   let title = '';
+  let category = 'language';
 
   // ---------------------------------------------------------------------------
   // Path 1: Non-interactive CLI mode (e.g. `pnpm new project 01-game-engine "2D Game Engine"`)
@@ -261,6 +269,22 @@ async function main() {
     const rawTitle = (await rl.question(`\nEnter ${titleLabel} [defaults to "${slug}"]: `)).trim();
     title = rawTitle || slug;
 
+    // Step 4 (technologies only): Prompt for required category
+    if (selected.kind === 'yaml') {
+      const rawCategory = (
+        await rl.question(`\nEnter category (${TECH_CATEGORIES.join(', ')}) [defaults to "language"]: `)
+      )
+        .trim()
+        .toLowerCase();
+
+      if (rawCategory && !TECH_CATEGORIES.includes(rawCategory)) {
+        console.error(`\nError: Invalid category "${rawCategory}". Valid options: ${TECH_CATEGORIES.join(', ')}`);
+        rl.close();
+        process.exit(1);
+      }
+      category = rawCategory || 'language';
+    }
+
     rl.close();
   }
 
@@ -268,7 +292,7 @@ async function main() {
   const today = new Date().toISOString().split('T')[0];
 
   if (selected.kind === 'yaml') {
-    scaffoldYamlEntry(selected, slug, title);
+    scaffoldYamlEntry(selected, slug, title, category);
   } else {
     scaffoldMarkdown(selected, slug, title, today);
   }

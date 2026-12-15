@@ -2,6 +2,21 @@ import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob, file } from 'astro/loaders';
 
+/**
+* @internal
+* Matches either a language-neutral string or a localized `{ en, fr }` object, enforcing a maximum length on each value.
+* @param max - Maximum allowed character length per string value
+*/
+const localizedText = (max: number) =>
+    z.union([
+        z.string().max(max),
+        z.object({
+            en: z.string().max(max),
+            fr: z.string().max(max),
+        }),
+    ]
+);
+
 /** ======================================= About = */
 
 /**
@@ -64,8 +79,10 @@ const svgColorSchema = z.union([hexSchema, z.tuple([hexSchema, hexSchema, hexSch
 const themeSchema = z.object({
     /** @required */
     tones: z.array(hexSchema).min(1).max(2),                                 // 1 solid color or 2 colors for a continuous gradient (e.g. TS -> JS)
-    svgFill: svgColorSchema,                                                 // Dark matte SVG fill (single hex or 3 gradient stops)
-    svgStroke: svgColorSchema,                                               // 1px tinted SVG border (single hex or 3 gradient stops)
+
+    /** @optional */
+    svgFill: svgColorSchema.optional(),                                      // Dark matte SVG fill (single hex or 3 gradient stops)
+    svgStroke: svgColorSchema.optional(),                                    // 1px tinted SVG border (single hex or 3 gradient stops)
 });
 
 /**
@@ -85,25 +102,24 @@ export const technologies = defineCollection({
         /** @required */
         name: z.string(),                                                    // Display label (e.g. "TypeScript", "Tailwind CSS")
         category: z.enum(['language', 'framework', 'tool']),                 // Tech kind used to split sections and filter tools
-        subLabel: z.string().max(26),                                        // Short mono subtitle shown under the name (e.g. "UI Library", "JVM")
         
         /** @default */
         status: z.enum(['core', 'learning']).default('core'),                // 'core' = main stack, 'learning' = Currently Learning section
         showInSkills: z.boolean().default(true),                             // Set false for project-only tools (e.g. Docker) hidden from Skills / README SVG
         
         /** @optional */
+        subLabel: localizedText(64).optional(),                              // Short subtitle or learning goal (required when status === 'learning')
         icon: z.string().optional(),                                         // Simple-icons slug override (defaults to `entry.id`)
         brandColor: hexSchema.optional(),                                    // Hex color override (defaults to simple-icons official hex)
         parent: reference('technologies').optional(),                        // Self-reference: links frameworks to their language, or merges derived languages (e.g. typescript -> javascript)
         theme: themeSchema.optional(),                                       // Ecosystem color palette carried by colored root languages and learning items
-        learningGoal: z.string().max(64).optional(),                         // Required when status === 'learning'; short goal shown on Currently Learning cards
     })
     .refine(
-        // Valid if the tech is NOT in 'learning' status, OR if `learningGoal` is filled
-        (tech) => tech.status !== 'learning' || Boolean(tech.learningGoal),
+        // Valid if the tech is NOT in 'learning' status, OR if `subLabel` is filled
+        (tech) => tech.status !== 'learning' || Boolean(tech.subLabel),
         {
-            message: "Entries with status 'learning' must define a `learningGoal`.",
-            path: ['learningGoal'],
+            message: "Entries with status 'learning' must define a `subLabel`.",
+            path: ['subLabel'],
         }
     ),
 });

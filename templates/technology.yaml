@@ -1,15 +1,17 @@
 - id: {{id}}
   name: "{{name}}"
-  category: language # 'language', 'framework', or 'tool'
-  subLabel: "Typed JavaScript" # Max 26 chars
+  category: {{category}} # 'language', 'framework', or 'tool'
   # status: core # 'core' or 'learning' (default: 'core')
   # showInSkills: true # default: true
+  # subLabel: "Typed JavaScript" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning'
+  # subLabel:
+  #   en: "Memory safety, ownership, and high-performance CLI tooling."
+  #   fr: "Sûreté mémoire et outils CLI haute performance."
   # icon: "typescript" # Simple-icons slug override (defaults to id)
   # brandColor: "#3178C6" # Hex color override
   # parent: javascript # Reference to a parent technology id
   # theme:
   #   tones:
   #     - "#3178C6"
-  #   svgFill: "#0F172A"
-  #   svgStroke: "#1E3A5F"
-  # learningGoal: "Memory safety, ownership, and high-performance CLI tooling." # Max 64 chars, required when status is 'learning'
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
