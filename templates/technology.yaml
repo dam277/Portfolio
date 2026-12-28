@@ -1,9 +1,9 @@
 - id: {{id}}
   name: "{{name}}"
   category: {{category}} # 'language', 'framework', or 'tool'
-  # status: core # 'core' or 'learning' (default: 'core')
+  # status: core # 'core', 'learning', or 'planned' (default: 'core')
   # showInSkills: true # default: true
-  # subLabel: "Typed JavaScript" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning'
+  # subLabel: "Typed JavaScript" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning' or 'planned'
   # subLabel:
   #   en: "Memory safety, ownership, and high-performance CLI tooling."
   #   fr: "Sûreté mémoire et outils CLI haute performance."

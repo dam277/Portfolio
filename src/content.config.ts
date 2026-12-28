@@ -104,21 +104,21 @@ export const technologies = defineCollection({
         category: z.enum(['language', 'framework', 'tool']),                 // Tech kind used to split sections and filter tools
         
         /** @default */
-        status: z.enum(['core', 'learning']).default('core'),                // 'core' = main stack, 'learning' = Currently Learning section
+        status: z.enum(['core', 'learning', 'planned']).default('core'),     // 'core' = main stack, 'learning' / 'planned' = Learning Roadmap section
         showInSkills: z.boolean().default(true),                             // Set false for project-only tools (e.g. Docker) hidden from Skills / README SVG
         
         /** @optional */
-        subLabel: localizedText(64).optional(),                              // Short subtitle or learning goal (required when status === 'learning')
+        subLabel: localizedText(64).optional(),                              // Short subtitle or learning goal (required when status is 'learning' or 'planned')
         icon: z.string().optional(),                                         // Simple-icons slug override (defaults to `entry.id`)
         brandColor: hexSchema.optional(),                                    // Hex color override (defaults to simple-icons official hex)
         parent: reference('technologies').optional(),                        // Self-reference: links frameworks to their language, or merges derived languages (e.g. typescript -> javascript)
         theme: themeSchema.optional(),                                       // Ecosystem color palette carried by colored root languages and learning items
     })
     .refine(
-        // Valid if the tech is NOT in 'learning' status, OR if `subLabel` is filled
-        (tech) => tech.status !== 'learning' || Boolean(tech.subLabel),
+        // Valid if the tech is in 'core' status, OR if `subLabel` is filled for 'learning' / 'planned'
+        (tech) => tech.status === 'core' || Boolean(tech.subLabel),
         {
-            message: "Entries with status 'learning' must define a `subLabel`.",
+            message: "Entries with status 'learning' or 'planned' must define a `subLabel`.",
             path: ['subLabel'],
         }
     ),
