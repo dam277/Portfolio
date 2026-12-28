@@ -1,0 +1,45 @@
+---
+import type { SkillTileData } from '@/types/skills';
+import SkillIcon from './SkillIcon.astro';
+
+interface Props extends SkillTileData {}
+
+const { name, subLabel, icons, tones = [], badge, spanClass } = Astro.props;
+
+const colors = tones.map((color) => `color-mix(in srgb, ${color} 10%, transparent)`);
+const bgStyle = colors.length 
+    ? `background-image: linear-gradient(90deg, ${colors.length === 1 ? `${colors[0]}, ${colors[0]}` : colors.join(", ")});` 
+    : undefined;
+---
+
+<div
+    style={bgStyle}
+    class:list={[
+        "group relative p-4 flex items-center justify-between gap-3 bg-[#0e0e11] hover:bg-[#121216] border-r border-b border-zinc-800/80 transition-colors cursor-default",
+        spanClass,
+    ]}
+>
+    <div class="flex items-center gap-3.5 min-w-0">
+        <!-- Technology Icon(s) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+            {icons.map((icon) => (
+                <SkillIcon icon={icon} />
+            ))}
+        </div>
+        <div class="min-w-0">
+            <div class="tile-name text-sm font-semibold text-zinc-100 group-hover:text-white truncate transition-colors">
+                {name}
+            </div>
+            {subLabel && (
+                <div class="font-mono text-xs text-zinc-400 truncate">
+                    {subLabel}
+                </div>
+            )}
+        </div>
+    </div>
+    {badge && (
+        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-fuchsia-950/70 text-fuchsia-300 border border-fuchsia-500/30 shrink-0">
+            {badge}
+        </span>
+    )}
+</div>
