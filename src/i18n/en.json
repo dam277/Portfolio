@@ -19,7 +19,23 @@
             "alt": "Portrait of Damien"
         },
         "skills": {
-            "title": "Technical Skills"
+            "title": "Technical Skills",
+            "languages": {
+                "title": "Languages",
+                "countDescription": "languages · systems to web"
+            },
+            "frameworks": {
+                "title": "Frameworks, Databases & Tooling",
+                "countDescription": "tools · grouped by language"
+            },
+            "learning": {
+                "title": "Learning Roadmap",
+                "countDescription": "next engineering milestones",
+                "badges": {
+                    "learning": "In Progress",
+                    "planned": "Planned"
+                }
+            }
         },
         "title": "About Me",
         "description": "Learn more about my background, skills, and experience."
