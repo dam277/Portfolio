@@ -1,7 +1,7 @@
 ---
 import { getLocale, useTranslations } from '@/utils/i18n';
 import TimelineItem from './timeline/TimelineItem.astro';
-import { getRenderedEntries } from '@/utils/collections';
+import { getRenderedCollectionEntries } from '@/utils/collections';
 import { sortTimelineEntries } from '@/utils/sorters';
 
 // Get the current locale from Astro's built-in localization support
@@ -9,7 +9,7 @@ const currentLocale = getLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
 // get the timeline entries for the current locale and sort them by end date (descending) and then by start date (descending)
-const renderedTimelineEntries = await getRenderedEntries('timeline', currentLocale, sortTimelineEntries);
+const renderedTimelineEntries = await getRenderedCollectionEntries('timeline', currentLocale, sortTimelineEntries);
 
 ---
 

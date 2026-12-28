@@ -3,12 +3,12 @@ import timelineTemplate from "@assets/layouts/timeline/timeline.svg?raw";
 import timelineItemTemplate from "@assets/layouts/timeline/timelineItem.svg?raw";
 import renderSvg, { escapeXml } from "@/utils/svgRenderer";
 import SvgVar from "@/utils/svg-vars";
-import { getEntries } from "@/utils/collections";
+import { getCollectionEntries } from "@/utils/collections";
 import { sortTimelineEntries } from "@/utils/sorters";
 
 export const GET: APIRoute = async () => {
     // Fetch timeline entries from the 'timeline' collection, sorted by end date and then start date
-    const timelineEntries = await getEntries("timeline", "en", sortTimelineEntries);
+    const timelineEntries = await getCollectionEntries("timeline", "en", sortTimelineEntries);
 
     // Generate the SVG content for each timeline entry
     const width = 720;

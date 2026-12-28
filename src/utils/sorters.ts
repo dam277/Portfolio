@@ -21,11 +21,3 @@ export const sortTimelineEntries = (
     // If end dates are the same, compare start dates (descending order)
     return b.data.startDate.localeCompare(a.data.startDate);
 };
-
-/**
- * Sorts entries by their 'order' property in ascending order.
- * @param a The first entry to compare, which must have a 'data' property containing an 'order' number.
- * @param b The second entry to compare, which must have a 'data' property containing an 'order' number.
- * @returns A negative number if `a` should come before `b`, a positive number if `a` should come after `b`, or 0 if they are equal.
- */
-export const sortByOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;

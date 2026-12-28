@@ -8,13 +8,15 @@ import { getCollection, render, type CollectionEntry, type DataEntryMap } from "
  * @param sortFn An optional sorting function to sort the entries.
  * @returns A promise that resolves to an array of collection entries.
  */
-export async function getEntries<C extends keyof DataEntryMap>(
+export async function getCollectionEntries<C extends keyof DataEntryMap>(
     collection: C, 
-    locale: string = 'en',
+    locale?: string,
     sortFn?: (a: CollectionEntry<C>, b: CollectionEntry<C>) => number
-){
+) : Promise<CollectionEntry<C>[]> {
     // Get the entries from the specified collection, filtered by locale
-    const entries = await getCollection(collection, ({ id }) => id.startsWith(`${locale}/`));
+    const entries = locale 
+        ? await getCollection(collection, ({ id }) => id.startsWith(`${locale}/`)) 
+        : await getCollection(collection);
 
     // Sort the entries if a sorting function is provided, otherwise return them as is
     return sortFn ? entries.sort(sortFn) : entries;
@@ -28,13 +30,13 @@ export async function getEntries<C extends keyof DataEntryMap>(
  * @param sortFn An optional sorting function to sort the entries.
  * @returns A promise that resolves to an array of rendered collection entries.
  */
-export async function getRenderedEntries<C extends keyof DataEntryMap>(
+export async function getRenderedCollectionEntries<C extends keyof DataEntryMap>(
     collection: C, 
-    locale: string = 'en', 
+    locale?: string, 
     sortFn?: (a: CollectionEntry<C>, b: CollectionEntry<C>) => number
-){
+) : Promise<CollectionEntry<C>[]>{
     // Get the entries from the specified collection, filtered by locale and sorted if a sort function is provided
-    const entries = await getEntries(collection, locale, sortFn);
+    const entries = await getCollectionEntries(collection, locale, sortFn);
 
     // Render the content for each skills entry
     return await Promise.all(
