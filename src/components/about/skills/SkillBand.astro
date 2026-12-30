@@ -1,0 +1,26 @@
+---
+import type { SkillTileData } from "@/types/skills";
+import SkillBandHeader from "./SkillBandHeader.astro";
+import SkillTile from "./SkillTile.astro";
+
+interface Props {
+    title: string;
+    subtitle: string;
+    tiles: SkillTileData[];
+}
+
+// Destructure props passed to the component
+const { title, subtitle, tiles } = Astro.props;
+---
+
+<section>
+    <SkillBandHeader title={title} subtitle={subtitle} />
+
+    <div class="rounded-xl border border-zinc-800 bg-[#0e0e11] overflow-hidden">
+        <div class="flex flex-wrap -mr-px -mb-px">
+            {tiles.map((tile) => (
+                <SkillTile {...tile} />
+            ))}
+        </div>
+    </div>
+</section>

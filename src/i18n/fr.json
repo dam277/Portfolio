@@ -19,7 +19,23 @@
             "alt": "Portrait de Damien"
         },
         "skills": {
-            "title": "Compétences techniques"
+            "title": "Compétences techniques",
+            "languages": {
+                "title": "Langages",
+                "countDescription": "appris"
+            },
+            "frameworks": {
+                "title": "Frameworks, Bases de données & Outils",
+                "countDescription": "appris"
+            },
+            "learning": {
+                "title": "Roadmap d'apprentissage",
+                "countDescription": "à explorer",
+                "badges": {
+                    "learning": "En cours",
+                    "planned": "À venir"
+                }
+            }
         },
         "title": "À propos de moi",
         "description": "En savoir plus sur mon parcours, mes compétences et mon expérience."

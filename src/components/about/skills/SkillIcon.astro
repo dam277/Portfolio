@@ -1,0 +1,15 @@
+---
+import type { IconData } from '@/types/skills';
+
+interface Props {
+    icon: IconData;
+}
+
+const { icon } = Astro.props;
+---
+
+<div class="w-9 h-9 rounded-lg bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center">
+    <svg class="w-4.5 h-4.5" fill={icon.hex} viewBox="0 0 24 24" aria-hidden="true">
+        <path d={icon.path} />
+    </svg>
+</div>

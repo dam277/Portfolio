@@ -1,0 +1,16 @@
+---
+interface Props {
+    title: string;
+    subtitle: string;
+    accent?: boolean;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="flex items-center justify-between mb-3">
+    <h3 class="text-lg font-semibold text-white">{title}</h3>
+    <span class:list={["font-mono text-xs", Astro.props.accent ? "text-fuchsia-400" : "text-zinc-500"]}>
+        {subtitle}
+    </span>
+</div>
