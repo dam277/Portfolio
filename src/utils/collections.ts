@@ -35,7 +35,7 @@ export async function getRenderedCollectionEntries<C extends keyof DataEntryMap>
     collection: C, 
     locale?: Locale, 
     sortFn?: (a: CollectionEntry<C>, b: CollectionEntry<C>) => number
-) : Promise<CollectionEntry<C>[]>{
+) {
     // Get the entries from the specified collection, filtered by locale and sorted if a sort function is provided
     const entries = await getCollectionEntries(collection, locale, sortFn);
 
