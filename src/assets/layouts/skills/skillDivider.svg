@@ -1,0 +1,1 @@
+<line x1="{{OFFSET_X}}" y1="{{START_Y}}" x2="{{OFFSET_X}}" y2="{{END_Y}}" stroke="{{DIVIDER_COLOR}}" stroke-width="1"/>

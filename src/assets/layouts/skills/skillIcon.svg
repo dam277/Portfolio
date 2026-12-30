@@ -1,0 +1,6 @@
+<g transform="translate({{OFFSET_X}}, 4)">
+  <rect width="20" height="20" rx="4" fill="#09090b"/>
+  <g transform="translate(3.5, 3.5) scale(0.54)">
+    <path fill="{{ICON_COLOR}}" d="{{ICON_PATH}}"/>
+  </g>
+</g>

@@ -1,0 +1,7 @@
+<g transform="translate(0, {{OFFSET_Y}})">
+  <text x="24" y="0" class="sans title">{{TITLE}}</text>
+  <text x="{{LINE_X2}}" y="0" text-anchor="end" class="mono meta">{{SUBTITLE}}</text>
+  <line x1="24" y1="10" x2="{{LINE_X2}}" y2="10" stroke="#27272a"/>
+
+  {{CONTENT}}
+</g>
