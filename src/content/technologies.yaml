@@ -39,9 +39,26 @@
   # icon: "html5" # Simple-icons slug override (defaults to id)
   # brandColor: "#E34F26" # Hex color override
   # parent: javascript # Reference to a parent technology id
-  # theme:
-  #   tones:
-  #     - "#E34F26"
+  theme:
+    tones:
+      - "#3776AB"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: java
+  name: "Java"
+  category: language # 'language', 'framework', or 'tool'
+  # status: core # 'core', 'learning', or 'planned' (default: 'core')
+  # showInSkills: true # default: true
+  # subLabel:
+  #   en: "Web Markup"
+  #   fr: "Balisage Web"
+  # icon: "html5" # Simple-icons slug override (defaults to id)
+  # brandColor: "#E34F26" # Hex color override
+  # parent: javascript # Reference to a parent technology id
+  theme:
+    tones:
+      - "#3776AB"
   #   svgFill: "#0F172A" # optional (GitHub README SVG)
   #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
 
@@ -131,6 +148,21 @@
   # icon: "vuedotjs" # Simple-icons slug override (defaults to id)
   # brandColor: "#4FC08D" # Hex color override
   parent: javascript # Reference to a parent technology id
+  # theme:
+  #   tones:
+  #     - "#4FC08D"
+  #   svgFill: "#0F172A" # optional (GitHub README SVG)
+  #   svgStroke: "#1E3A5F" # optional (GitHub README SVG)
+
+- id: flask
+  name: "Flask"
+  category: framework # 'language', 'framework', or 'tool'
+  # status: core # 'core', 'learning', or 'planned' (default: 'core')
+  # showInSkills: true # default: true
+  # subLabel: "UI Framework" # Max 64 chars (plain string or localized { en, fr }); required when status is 'learning' or 'planned'
+  # icon: "vuedotjs" # Simple-icons slug override (defaults to id)
+  # brandColor: "#4FC08D" # Hex color override
+  parent: python # Reference to a parent technology id
   # theme:
   #   tones:
   #     - "#4FC08D"

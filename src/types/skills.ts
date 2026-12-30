@@ -2,6 +2,7 @@ export interface SkillTileData {
     id: string;
     name: string;
     subLabel?: string;
+    hint?: string;
     icons: IconData[];
     tones?: string[];
     badge?: string;
