@@ -1,4 +1,5 @@
 import { getCollection, render, type CollectionEntry, type DataEntryMap } from "astro:content";
+import type { Locale } from "./i18n";
 
 /**
  * Gets entries from a specified collection, filtered by locale and 
@@ -10,7 +11,7 @@ import { getCollection, render, type CollectionEntry, type DataEntryMap } from "
  */
 export async function getCollectionEntries<C extends keyof DataEntryMap>(
     collection: C, 
-    locale?: string,
+    locale?: Locale,
     sortFn?: (a: CollectionEntry<C>, b: CollectionEntry<C>) => number
 ) : Promise<CollectionEntry<C>[]> {
     // Get the entries from the specified collection, filtered by locale
@@ -32,7 +33,7 @@ export async function getCollectionEntries<C extends keyof DataEntryMap>(
  */
 export async function getRenderedCollectionEntries<C extends keyof DataEntryMap>(
     collection: C, 
-    locale?: string, 
+    locale?: Locale, 
     sortFn?: (a: CollectionEntry<C>, b: CollectionEntry<C>) => number
 ) : Promise<CollectionEntry<C>[]>{
     // Get the entries from the specified collection, filtered by locale and sorted if a sort function is provided

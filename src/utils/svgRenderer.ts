@@ -4,14 +4,14 @@
  * @param variables A record mapping SvgVar keys to their replacement string values.
  * @returns The rendered SVG string with variables replaced by their corresponding values.
  */
-function renderSvg(svgTemplate: string, variables: Record<string, string>): string 
+function renderSvg(svgTemplate: string, variables: Record<string, string|number|undefined>): string 
 {
     // Initialize the template with the provided SVG template
     let template = svgTemplate;
 
     // Iterate over each key-value pair in the variables object
     for (const [key, value] of Object.entries(variables)) 
-        template = template.replaceAll(key, value);
+        template = template.replaceAll(key, String(value));
     
     return template;
 }

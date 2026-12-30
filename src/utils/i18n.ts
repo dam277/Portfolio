@@ -119,14 +119,23 @@ export function getSwitchLocaleUrl(currentUrl: URL | string, targetLocale: Local
  * @param lang - The current locale string, can be undefined
  * @returns A type-safe translation helper function
  */
-export function useTranslations(lang: string | undefined) {
-  const currentLang = getLocale(lang);
+export function useTranslations(lang: Locale = DEFAULT_LOCALE): (key: TranslationKey) => string {
 
   return function t(key: TranslationKey): string {
     return (
-      getNestedValue(translations[currentLang], key) ??
+      getNestedValue(translations[lang], key) ??
       getNestedValue(translations[DEFAULT_LOCALE], key) ??
       key
     );
   };
+}
+
+/**
+ * Get the localized text for a given string or object containing translations.
+ * @param v - The string or object containing translations. 
+ * @param lang - The locale for which to retrieve the text.
+ * @returns The localized string based on the current locale, or undefined if not available.
+ */
+export function parseText(v?: string | { en: string; fr: string }, lang: Locale = DEFAULT_LOCALE): string | undefined {
+  return (typeof v === "string" ? v : v?.[lang])
 }

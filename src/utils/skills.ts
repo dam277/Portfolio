@@ -1,6 +1,6 @@
 import type { SkillTileData } from "@/types/skills";
 import { getCollectionEntries } from "./collections";
-import { useTranslations, type Locale } from "./i18n";
+import { parseText, useTranslations, type Locale } from "./i18n";
 import type { CollectionEntry } from "astro:content";
 import getIconBySlug from "./icons";
 
@@ -19,13 +19,6 @@ async function useSkills(locale: Locale)
     const all = await getCollectionEntries('technologies');
     const allById = new Map(all.map((t) => [t.id, t]));
     const visible = all.filter(({ data }) => data.showInSkills)
-
-    /**
-     * Get the localized text for a given string or object containing translations.
-     * @param v - The string or object containing translations. 
-     * @returns The localized string based on the current locale, or undefined if not available.
-     */
-    const text = (v?: string | { en: string; fr: string }) => (typeof v === "string" ? v : v?.[locale]);
 
     /**
      * Get the root technology ID for a given technology entry. This function recursively traverses the parent hierarchy to find the top-most parent.
@@ -56,7 +49,7 @@ async function useSkills(locale: Locale)
         return {
             id: entries[0].id,
             name: entries.map((t) => t.data.name).join(" / "),
-            subLabel: text(entries.find((t) => t.data.subLabel)?.data.subLabel),
+            subLabel: parseText(entries.find((t) => t.data.subLabel)?.data.subLabel, locale),
             hint,
             icons: entries.map((t) => getIconBySlug(t.data.icon ?? t.id, t.data.brandColor)),
             tones: tones.length > 0 ? tones : fallbackTones,

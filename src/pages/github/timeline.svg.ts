@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
 
         // Render the timeline item SVG with the appropriate variables replaced
         return renderSvg(timelineItemTemplate, {
-            [SvgVar.OffsetY]: String(paddingY + index * rowHeight),
+            [SvgVar.OffsetY]: paddingY + index * rowHeight,
             [SvgVar.PillBg]: isCurrent ? "#1C2536" : "#161B22",
             [SvgVar.PillBorder]: isCurrent ? "#388BFD" : "#30363D",
             [SvgVar.PillTextColor]: isCurrent ? "#79C0FF" : "#C9D1D9",
@@ -50,10 +50,10 @@ export const GET: APIRoute = async () => {
 
     // Render the final SVG by replacing the variables in the timeline template with their corresponding values
     const svg = renderSvg(timelineTemplate, {
-        [SvgVar.Width]: String(width),
-        [SvgVar.Height]: String(height),
-        [SvgVar.InnerWidth]: String(width - 2),
-        [SvgVar.InnerHeight]: String(height - 2),
+        [SvgVar.Width]: width,
+        [SvgVar.Height]: height,
+        [SvgVar.InnerWidth]: width - 2,
+        [SvgVar.InnerHeight]: height - 2,
         [SvgVar.BgColor]: "#0D1117",
         [SvgVar.BorderColor]: "#30363D",
         [SvgVar.Content]: content,
