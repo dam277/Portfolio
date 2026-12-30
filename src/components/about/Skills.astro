@@ -16,19 +16,19 @@ const { languages, frameworksAndTools, learningSkills } = await useSkills(curren
 
     <SkillBand
         title={t("about.skills.languages.title")}
-        subtitle={t("about.skills.languages.countDescription")}
+        subtitle={`${languages.length} ${t("about.skills.languages.countDescription")}`}
         tiles={languages} // core && language
     />
 
     <SkillBand
         title={t("about.skills.frameworks.title")}
-        subtitle={t("about.skills.frameworks.countDescription")}
+        subtitle={`${frameworksAndTools.length} ${t("about.skills.frameworks.countDescription")}`}
         tiles={frameworksAndTools} // core && (framework || tool)
     />
 
     <SkillBand
         title={t("about.skills.learning.title")}
-        subtitle={t("about.skills.learning.countDescription")}
+        subtitle={`${learningSkills.length} ${t("about.skills.learning.countDescription")}`}
         tiles={learningSkills} // !core
     />
 </section>

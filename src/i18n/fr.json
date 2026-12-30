@@ -22,15 +22,15 @@
             "title": "Compétences techniques",
             "languages": {
                 "title": "Langages",
-                "countDescription": "langages · du système au web"
+                "countDescription": "appris"
             },
             "frameworks": {
                 "title": "Frameworks, Bases de données & Outils",
-                "countDescription": "outils · groupés par langage"
+                "countDescription": "appris"
             },
             "learning": {
                 "title": "Roadmap d'apprentissage",
-                "countDescription": "prochaines étapes techniques",
+                "countDescription": "à explorer",
                 "badges": {
                     "learning": "En cours",
                     "planned": "À venir"

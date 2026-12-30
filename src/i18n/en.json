@@ -22,15 +22,15 @@
             "title": "Technical Skills",
             "languages": {
                 "title": "Languages",
-                "countDescription": "languages · systems to web"
+                "countDescription": "learned"
             },
             "frameworks": {
                 "title": "Frameworks, Databases & Tooling",
-                "countDescription": "tools · grouped by language"
+                "countDescription": "learned"
             },
             "learning": {
                 "title": "Learning Roadmap",
-                "countDescription": "next engineering milestones",
+                "countDescription": "up next",
                 "badges": {
                     "learning": "In Progress",
                     "planned": "Planned"
