@@ -1,0 +1,27 @@
+<svg width="720" height="108" viewBox="0 0 720 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  </style>
+  
+  <rect x="1" y="1" width="718" height="106" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5" />
+  
+  <g transform="translate(0, 16)">
+  <rect x="28" y="22" width="130" height="28" rx="14" fill="#1C2536" stroke="#388BFD" />
+  <text x="93" y="40.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#79C0FF">
+    2026 - Present
+  </text>
+
+  <text x="178" y="40.5" font-size="14.5" font-weight="700" fill="#F0F6FC">
+    example
+  </text>
+  <text x="178" y="50" font-size="13" fill="#8B949E">
+    
+  </text>
+
+  <text x="692" y="40" text-anchor="end" font-size="11" font-weight="700" fill="#8B949E" letter-spacing="0.8">
+    CAREER
+  </text>
+
+  <line x1="28" y1="72" x2="692" y2="72" stroke="none" />
+</g>
+</svg>
